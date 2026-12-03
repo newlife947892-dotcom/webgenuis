@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#09090f" />
+  <meta name="description" content="Turn your ideas into beautiful websites with WebGenius AI." />
+  <title>WebGenius — AI Website Builder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="WebGenius home"><span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 14.3 9.7 21.2 12l-6.9 2.3L12 21.2l-2.3-6.9L2.8 12l6.9-2.3L12 2.8Z"/><path d="m19 2 .8 2.2L22 5l-2.2.8L19 8l-.8-2.2L16 5l2.2-.8L19 2Z"/></svg></span><span>web<span class="brand-accent">genius</span></span></a>
+    <nav class="nav-links"><a href="#how-it-works">How it works</a><a href="#workspace">Generator</a></nav>
+    <a class="top-cta" href="#workspace">Start creating <span>↗</span></a>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="eyebrow"><span class="live-dot"></span> YOUR AI-POWERED CREATIVE STUDIO</div>
+      <h1>Ideas in. <span class="gradient-text">Websites out.</span></h1>
+      <p class="hero-copy">Meet your new creative superpower. Describe the website you imagine and let AI turn it into a real, responsive design.</p>
+      <div class="hero-proof"><div class="avatar-stack"><span>✦</span><span>✧</span><span>✳</span></div><span>From a simple prompt to a polished first draft.</span></div>
+    </section>
+
+    <section class="workspace-section" id="workspace">
+      <div class="workspace-heading"><div><div class="section-kicker">THE GENERATOR</div><h2>Your next big idea starts here.</h2></div><div class="powered"><span class="powered-dot"></span> AI engine ready</div></div>
+      <div class="workspace-card">
+        <div class="prompt-panel">
+          <div class="panel-label"><span class="step-number">01</span><span>DESCRIBE YOUR WEBSITE</span></div>
+          <label class="sr-only" for="prompt">Describe the website you want to create</label>
+          <textarea id="prompt" maxlength="2500" placeholder="A stylish website for a specialty coffee shop in Tunis. Use warm cream colors, rich brown accents, a menu section, customer reviews and a location map..."></textarea>
+          <div class="prompt-footer"><span id="char-count">0 / 2500</span><span>Be as detailed as you like</span></div>
+          <div class="suggestions-label">NEED A LITTLE INSPIRATION?</div>
+          <div class="suggestions">
+            <button class="suggestion" data-prompt="A premium creative agency website with a bold editorial layout, animated project cards, services, testimonials and a contact section. Use a dark background with electric violet accents."><span>✳</span> Creative agency</button>
+            <button class="suggestion" data-prompt="A beautiful modern restaurant website with an elegant menu, food photography, opening hours, customer reviews and a reservation call to action. Use warm natural colors."><span>☕</span> Restaurant</button>
+            <button class="suggestion" data-prompt="A personal portfolio for a freelance product designer, with a striking introduction, selected projects, about section, skills and contact details. Minimal and sophisticated."><span>◈</span> Portfolio</button>
+          </div>
+          <button class="generate-btn" id="generate-btn"><span class="btn-sparkle">✦</span><span id="generate-label">Generate my website</span><span class="btn-arrow">↗</span></button>
+          <p class="secure-note"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 7V5a4 4 0 0 1 8 0v2M3 7h10v7H3z"/></svg> Your prompt is sent securely to the AI service.</p>
+          <div class="error-message" id="error-message" role="alert" hidden></div>
+        </div>
+        <div class="preview-panel">
+          <div class="preview-top"><div class="preview-title"><span class="step-number">02</span><span>LIVE PREVIEW</span></div><div class="preview-actions"><button class="icon-btn" id="desktop-view" aria-label="Desktop preview" title="Desktop preview">▰</button><button class="icon-btn" id="mobile-view" aria-label="Mobile preview" title="Mobile preview">▯</button><button class="icon-btn" id="open-preview" aria-label="Open preview in new tab" title="Open preview">↗</button></div></div>
+          <div class="browser-bar"><div class="browser-dots"><i></i><i></i><i></i></div><div class="browser-address"><span>◈</span> your-website.webgenius</div><span class="browser-lock">⌑</span></div>
+          <div class="preview-stage" id="preview-stage">
+            <div class="empty-preview" id="empty-preview"><div class="empty-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="7" width="38" height="34" rx="5"/><path d="M5 16h38M12 12h.1M17 12h.1M22 12h.1M15 25h18M15 31h11"/></svg></div><h3>Your canvas is waiting.</h3><p>Your generated website will appear here. Give it a prompt and watch the magic happen.</p><div class="empty-hint"><span>✦</span> A little imagination goes a long way</div></div>
+            <iframe id="site-preview" title="Generated website preview" sandbox="allow-scripts allow-forms allow-modals allow-popups" hidden></iframe>
+          </div>
+          <div class="preview-bottom"><span id="preview-status"><i></i> Waiting for your first generation</span><button id="download-btn" class="download-btn" disabled>↓ &nbsp;Export HTML</button></div>
+        </div>
+      </div>
+      <div class="workspace-footnote"><span>✦</span> Every generation is a fresh starting point. Refine your prompt to explore new directions.</div>
+    </section>
+
+    <section class="how-section" id="how-it-works"><div class="section-kicker">SIMPLE BY DESIGN</div><h2>From thought to <span class="gradient-text">live preview.</span></h2><div class="how-grid"><article class="how-card"><div class="how-icon">✎</div><div class="how-index">01 / PROMPT</div><h3>Share your vision</h3><p>Tell WebGenius what you want: the vibe, the audience, the pages and the details that matter.</p></article><article class="how-card"><div class="how-icon">✧</div><div class="how-index">02 / GENERATE</div><h3>Let AI create</h3><p>Your prompt goes to an AI model that writes the structure, styles and interactions for your site.</p></article><article class="how-card"><div class="how-icon">↗</div><div class="how-index">03 / EXPORT</div><h3>Make it yours</h3><p>Preview the result, download the HTML and keep building from your new starting point.</p></article></div></section>
+  </main>
+  <footer><a class="brand" href="#top"><span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 14.3 9.7 21.2 12l-6.9 2.3L12 21.2l-2.3-6.9L2.8 12l6.9-2.3L12 2.8Z"/></svg></span><span>web<span class="brand-accent">genius</span></span></a><span>Made for ideas that deserve to exist. <span class="footer-star">✦</span></span><span>© <span id="year"></span> WebGenius</span></footer>
+  <script src="/app.js" defer></script>
+</body>
+</html>
