@@ -16,7 +16,7 @@
   <header class="topbar">
     <a class="brand" href="#top" aria-label="WebGenius home"><span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 14.3 9.7 21.2 12l-6.9 2.3L12 21.2l-2.3-6.9L2.8 12l6.9-2.3L12 2.8Z"/><path d="m19 2 .8 2.2L22 5l-2.2.8L19 8l-.8-2.2L16 5l2.2-.8L19 2Z"/></svg></span><span>web<span class="brand-accent">genius</span></span></a>
     <nav class="nav-links"><a href="#how-it-works">How it works</a><a href="#workspace">Generator</a></nav>
-    <a class="top-cta" href="#workspace">Start creating <span>↗</span></a>
+    <div class="account-actions"><span id="account-label">Not signed in</span><button class="top-cta" id="auth-open">Log in / Sign up</button><button class="top-cta" id="auth-logout" hidden>Log out</button></div>
   </header>
 
   <main id="top">
@@ -28,7 +28,7 @@
     </section>
 
     <section class="workspace-section" id="workspace">
-      <div class="workspace-heading"><div><div class="section-kicker">THE GENERATOR</div><h2>Your next big idea starts here.</h2></div><div class="powered"><span class="powered-dot"></span> AI engine ready</div></div>
+      <div class="workspace-heading"><div><div class="section-kicker">THE GENERATOR</div><h2>Your next big idea starts here.</h2><p id="quota-label" class="quota-label">Log in to start creating.</p></div><div class="powered"><span class="powered-dot"></span> AI engine ready</div></div>
       <div class="workspace-card">
         <div class="prompt-panel">
           <div class="panel-label"><span class="step-number">01</span><span>DESCRIBE YOUR WEBSITE</span></div>
@@ -60,6 +60,23 @@
 
     <section class="how-section" id="how-it-works"><div class="section-kicker">SIMPLE BY DESIGN</div><h2>From thought to <span class="gradient-text">live preview.</span></h2><div class="how-grid"><article class="how-card"><div class="how-icon">✎</div><div class="how-index">01 / PROMPT</div><h3>Share your vision</h3><p>Tell WebGenius what you want: the vibe, the audience, the pages and the details that matter.</p></article><article class="how-card"><div class="how-icon">✧</div><div class="how-index">02 / GENERATE</div><h3>Let AI create</h3><p>Your prompt goes to an AI model that writes the structure, styles and interactions for your site.</p></article><article class="how-card"><div class="how-icon">↗</div><div class="how-index">03 / EXPORT</div><h3>Make it yours</h3><p>Preview the result, download the HTML and keep building from your new starting point.</p></article></div></section>
   </main>
+  <div class="auth-overlay" id="auth-overlay" hidden>
+    <section class="auth-card" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+      <button class="auth-close" id="auth-close" aria-label="Close">×</button>
+      <div class="section-kicker">YOUR WEBGENIUS ACCOUNT</div>
+      <h2 id="auth-title">Welcome back.</h2>
+      <p id="auth-description">Log in or create an account to generate and save websites.</p>
+      <form id="auth-form">
+        <label for="auth-email">Email address</label>
+        <input id="auth-email" type="email" autocomplete="email" required placeholder="you@example.com">
+        <label for="auth-password">Password</label>
+        <input id="auth-password" type="password" autocomplete="current-password" minlength="6" required placeholder="At least 6 characters">
+        <button class="generate-btn" id="auth-submit" type="submit">Log in</button>
+      </form>
+      <p class="auth-switch" id="auth-switch">New to WebGenius? <button type="button" id="auth-toggle">Create an account</button></p>
+      <p class="auth-message" id="auth-message" role="status"></p>
+    </section>
+  </div>
   <footer><a class="brand" href="#top"><span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 14.3 9.7 21.2 12l-6.9 2.3L12 21.2l-2.3-6.9L2.8 12l6.9-2.3L12 2.8Z"/></svg></span><span>web<span class="brand-accent">genius</span></span></a><span>Made for ideas that deserve to exist. <span class="footer-star">✦</span></span><span>© <span id="year"></span> WebGenius</span></footer>
   <script src="/app.js" defer></script>
 </body>
