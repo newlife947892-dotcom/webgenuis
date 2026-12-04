@@ -12,6 +12,7 @@ const openai = new OpenAI({
 
 const app = express();
 const PORT = Number(process.env.PORT) || 3000;
+const HOST = '0.0.0.0';
 
 app.use(helmet({
   contentSecurityPolicy: {
@@ -48,7 +49,7 @@ app.post('/api/generate', generateLimiter, async (req, res) => {
     return res.status(400).json({ error: 'Your description is too long. Please keep it under 2,500 characters.' });
   }
   if (!process.env.OPENAI_API_KEY) {
-    return res.status(503).json({ error: 'The AI service is not configured yet. Add OPENAI_API_KEY to your .env file and restart WebGenius.' });
+    return res.status(503).json({ error: 'The AI service is not configured yet. Add OPENAI_API_KEY to your environment variables and restart WebGenius.' });
   }
 
   try {
@@ -86,7 +87,7 @@ app.post('/api/generate', generateLimiter, async (req, res) => {
     console.error('Generation error:', error?.message || error);
     const status = error?.status === 401 ? 503 : 500;
     const message = error?.status === 401
-      ? 'The API key was rejected. Check the key in your .env file.'
+      ? 'The API key was rejected. Check your environment variable configuration.'
       : 'Website generation failed. Check your API connection and try again.';
     res.status(status).json({ error: message });
   }
@@ -94,6 +95,6 @@ app.post('/api/generate', generateLimiter, async (req, res) => {
 
 app.get('/api/health', (_req, res) => res.json({ ok: true }));
 
-app.listen(PORT, () => {
-  console.log(`WebGenius is running at http://localhost:${PORT}`);
+app.listen(PORT, HOST, () => {
+  console.log(`WebGenius is running on http://${HOST}:${PORT}`);
 });
